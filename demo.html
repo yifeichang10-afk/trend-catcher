@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>先知·爆款捕手 — 产品演示</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --fire-1: #ff6b35;
+  --fire-2: #ff4d6d;
+  --fire-3: #f7931a;
+  --dark: #0a0a0f;
+  --dark-2: #141420;
+  --dark-3: #1e1e2e;
+  --text: #e4e4e7;
+  --text-dim: #71717a;
+  --accent-green: #34d399;
+  --accent-blue: #60a5fa;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --font: 'Noto Sans SC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: var(--font);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ============ NOISE OVERLAY ============ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(255,107,53,0.15) 0%, rgba(255,77,109,0.08) 40%, transparent 70%);
+  pointer-events: none;
+  animation: glow-pulse 6s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  backdrop-filter: blur(12px);
+  background: var(--glass);
+  margin-bottom: 32px;
+  animation: fade-up 0.8s ease both;
+}
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-green); animation: dot-blink 2s infinite; }
+@keyframes dot-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.hero-title {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+  animation: fade-up 0.8s ease 0.15s both;
+}
+.hero-title .fire {
+  background: linear-gradient(135deg, var(--fire-3), var(--fire-1), var(--fire-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--text-dim);
+  max-width: 600px;
+  margin-bottom: 48px;
+  font-weight: 300;
+  animation: fade-up 0.8s ease 0.3s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fade-up 0.8s ease 0.45s both;
+}
+.btn-fire {
+  padding: 14px 36px;
+  border: none;
+  border-radius: 100px;
+  background: linear-gradient(135deg, var(--fire-1), var(--fire-2));
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s;
+  text-decoration: none;
+  font-family: var(--font);
+}
+.btn-fire:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,107,53,0.3); }
+.btn-ghost {
+  padding: 14px 36px;
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  background: var(--glass);
+  color: var(--text);
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  font-family: var(--font);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover { border-color: var(--fire-1); color: var(--fire-1); }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ SECTION COMMON ============ */
+.section {
+  padding: 100px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--fire-1);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+  font-family: var(--mono);
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  max-width: 640px;
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+
+/* ============ PROBLEM ============ */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.problem-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 28px 24px;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.problem-card:hover { transform: translateY(-4px); border-color: rgba(255,107,53,0.3); }
+.problem-icon { font-size: 2rem; margin-bottom: 16px; }
+.problem-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+.problem-text { font-size: 0.88rem; color: var(--text-dim); line-height: 1.6; }
+
+/* ============ ALGORITHM ============ */
+.algo-container {
+  background: var(--dark-2);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+.algo-container::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,107,53,0.08), transparent);
+  pointer-events: none;
+}
+.algo-formula {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--fire-1);
+  background: rgba(255,107,53,0.08);
+  border: 1px solid rgba(255,107,53,0.15);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 32px;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+.algo-dims {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+.algo-dim {
+  background: var(--glass);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid var(--glass-border);
+  transition: transform 0.2s;
+}
+.algo-dim:hover { transform: scale(1.03); }
+.algo-dim-icon { font-size: 1.5rem; margin-bottom: 8px; }
+.algo-dim-name { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+.algo-dim-weight {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--fire-1);
+}
+.algo-dim-bar {
+  height: 4px;
+  background: var(--dark-3);
+  border-radius: 2px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+.algo-dim-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--fire-1), var(--fire-2));
+  transition: width 1s ease;
+}
+
+/* ============ EARLY BIRD ============ */
+.early-bird {
+  margin-top: 32px;
+  background: linear-gradient(135deg, rgba(52,211,153,0.08), rgba(16,185,129,0.04));
+  border: 1px solid rgba(52,211,153,0.2);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.early-bird-icon { font-size: 2.5rem; flex-shrink: 0; }
+.early-bird-title { font-weight: 700; color: var(--accent-green); margin-bottom: 6px; }
+.early-bird-desc { font-size: 0.88rem; color: var(--text-dim); line-height: 1.6; }
+.early-bird-formula {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--accent-green);
+  margin-top: 8px;
+  opacity: 0.8;
+}
+
+/* ============ FEATURES ============ */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+.feature-card {
+  background: var(--dark-2);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--fire-1), var(--fire-2));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.feature-card:hover { border-color: rgba(255,107,53,0.2); transform: translateY(-4px); }
+.feature-card:hover::after { opacity: 1; }
+.feature-icon { font-size: 2rem; margin-bottom: 16px; }
+.feature-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+.feature-desc { font-size: 0.88rem; color: var(--text-dim); line-height: 1.6; }
+.feature-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.feature-tag {
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--glass-border);
+  color: var(--text-dim);
+  font-family: var(--mono);
+}
+
+/* ============ ARCHITECTURE ============ */
+.arch-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.arch-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+.arch-box {
+  background: var(--dark-2);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 20px 28px;
+  text-align: center;
+  min-width: 160px;
+  flex: 1;
+  transition: all 0.3s;
+}
+.arch-box:hover { border-color: rgba(255,107,53,0.3); }
+.arch-box-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.arch-box-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+.arch-box-sub { font-size: 0.75rem; color: var(--text-dim); font-family: var(--mono); }
+.arch-box.highlight {
+  border-color: rgba(255,107,53,0.3);
+  background: rgba(255,107,53,0.05);
+}
+.arch-arrow {
+  font-size: 1.5rem;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+/* ============ TECH STACK ============ */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+.tech-item {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.2s;
+}
+.tech-item:hover { border-color: rgba(255,107,53,0.3); }
+.tech-icon { font-size: 1.5rem; flex-shrink: 0; }
+.tech-name { font-weight: 600; font-size: 0.9rem; }
+.tech-role { font-size: 0.72rem; color: var(--text-dim); }
+
+/* ============ DIFFICULTIES ============ */
+.diff-list { display: flex; flex-direction: column; gap: 14px; }
+.diff-item {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color 0.3s;
+}
+.diff-item:hover { border-color: rgba(255,107,53,0.2); }
+.diff-stars { flex-shrink: 0; font-size: 0.85rem; min-width: 80px; color: var(--fire-3); }
+.diff-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+.diff-text { font-size: 0.82rem; color: var(--text-dim); line-height: 1.5; }
+
+/* ============ CTA ============ */
+.cta {
+  text-align: center;
+  padding: 120px 24px;
+  position: relative;
+}
+.cta-glow {
+  position: absolute;
+  bottom: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255,77,109,0.1), transparent 60%);
+  pointer-events: none;
+}
+.cta-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.cta-sub {
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+.cta-cmd {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  background: var(--dark-2);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 16px 24px;
+  display: inline-block;
+  max-width: 500px;
+  text-align: left;
+  color: var(--text-dim);
+  line-height: 2;
+}
+.cta-cmd .cmd-comment { color: #4a4a5a; }
+.cta-cmd .cmd-text { color: var(--accent-green); }
+
+/* ============ FOOTER ============ */
+.footer {
+  text-align: center;
+  padding: 40px 24px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  border-top: 1px solid var(--glass-border);
+}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 640px) {
+  .section { padding: 60px 16px; }
+  .algo-container { padding: 24px 16px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .arch-row { flex-direction: column; }
+  .arch-arrow { transform: rotate(90deg); }
+  .early-bird { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">
+    <span class="dot"></span>
+    <span>本地生活 · 爆款发现引擎</span>
+  </div>
+  <h1 class="hero-title">
+    <span class="fire">先知</span><br>爆款捕手
+  </h1>
+  <p class="hero-sub">
+    在海量商品中用算法捕捉即将爆火的优惠，<br>让你比别人早一步发现、快一步抢到。
+  </p>
+  <div class="hero-actions">
+    <a class="btn-fire" href="#algorithm">查看核心算法 →</a>
+    <a class="btn-ghost" href="#features">浏览全部功能</a>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section" id="problem">
+  <div class="reveal">
+    <div class="section-label">// PROBLEM</div>
+    <h2 class="section-title">用户的痛点</h2>
+    <p class="section-desc">本地生活平台每天上架大量新商品和促销活动，用户面临四大核心困境。</p>
+  </div>
+  <div class="problem-grid">
+    <div class="problem-card reveal">
+      <div class="problem-icon">🌊</div>
+      <div class="problem-title">信息过载</div>
+      <div class="problem-text">海量商品中难以发现真正有价值的新品和限时优惠</div>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">⏳</div>
+      <div class="problem-title">时机错失</div>
+      <div class="problem-text">秒杀和限量商品往往在用户发现时已被抢光</div>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">❓</div>
+      <div class="problem-title">缺乏判断</div>
+      <div class="problem-text">无法判断一个新商品是否值得抢购，缺少"爆款预判"能力</div>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">🔒</div>
+      <div class="problem-title">信息差壁垒</div>
+      <div class="problem-text">真正的好Deal被少数人先发现，普通用户处于信息劣势</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALGORITHM ============ -->
+<section class="section" id="algorithm">
+  <div class="reveal">
+    <div class="section-label">// CORE ALGORITHM</div>
+    <h2 class="section-title">爆款潜力评分模型</h2>
+    <p class="section-desc">六维度加权动态评分，每5分钟自动刷新，实时捕捉正在爆发的商品。</p>
+  </div>
+  <div class="algo-container reveal">
+    <div class="algo-formula">
+      PotentialScore = 0.25×Discount + 0.25×Velocity + 0.20×Freshness<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 0.15×Merchant + 0.10×CategoryHeat + 0.05×Scarcity
+    </div>
+    <div class="algo-dims">
+      <div class="algo-dim">
+        <div class="algo-dim-icon">💰</div>
+        <div class="algo-dim-name">折扣力度</div>
+        <div class="algo-dim-weight">25%</div>
+        <div class="algo-dim-bar"><div class="algo-dim-fill" style="width:85%"></div></div>
+      </div>
+      <div class="algo-dim">
+        <div class="algo-dim-icon">📈</div>
+        <div class="algo-dim-name">销量加速度</div>
+        <div class="algo-dim-weight">25%</div>
+        <div class="algo-dim-bar"><div class="algo-dim-fill" style="width:72%"></div></div>
+      </div>
+      <div class="algo-dim">
+        <div class="algo-dim-icon">🆕</div>
+        <div class="algo-dim-name">新鲜度</div>
+        <div class="algo-dim-weight">20%</div>
+        <div class="algo-dim-bar"><div class="algo-dim-fill" style="width:95%"></div></div>
+      </div>
+      <div class="algo-dim">
+        <div class="algo-dim-icon">⭐</div>
+        <div class="algo-dim-name">商户信誉</div>
+        <div class="algo-dim-weight">15%</div>
+        <div class="algo-dim-bar"><div class="algo-dim-fill" style="width:80%"></div></div>
+      </div>
+      <div class="algo-dim">
+        <div class="algo-dim-icon">🔥</div>
+        <div class="algo-dim-name">品类热度</div>
+        <div class="algo-dim-weight">10%</div>
+        <div class="algo-dim-bar"><div class="algo-dim-fill" style="width:60%"></div></div>
+      </div>
+      <div class="algo-dim">
+        <div class="algo-dim-icon">⏳</div>
+        <div class="algo-dim-name">稀缺度</div>
+        <div class="algo-dim-weight">5%</div>
+        <div class="algo-dim-bar"><div class="algo-dim-fill" style="width:45%"></div></div>
+      </div>
+    </div>
+
+    <div class="early-bird">
+      <div class="early-bird-icon">🐣</div>
+      <div>
+        <div class="early-bird-title">早鸟指数 — 核心创新点</div>
+        <div class="early-bird-desc">
+          专门用来发现"刚上线、增长快、但还没被大量用户发现"的商品——这正是"信息差优惠"的本质。
+          早鸟指数高的商品会被标记为 🐣 早鸟发现 并优先推荐。
+        </div>
+        <div class="early-bird-formula">EarlyBirdIndex = Freshness × Velocity / log₁₀(Views + 10) × 25</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section" id="features">
+  <div class="reveal">
+    <div class="section-label">// FEATURES</div>
+    <h2 class="section-title">产品功能</h2>
+    <p class="section-desc">从发现到抢购的完整闭环，每个环节都有算法加持。</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">🔥</div>
+      <div class="feature-title">爆款发现引擎</div>
+      <div class="feature-desc">商品按动态潜力分排序，支持关键词搜索、价格区间筛选、5种排序方式。实时飙升榜展示Top3热门。</div>
+      <div class="feature-tags">
+        <span class="feature-tag">动态评分</span>
+        <span class="feature-tag">多维筛选</span>
+        <span class="feature-tag">飙升榜</span>
+      </div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">秒杀专场</div>
+      <div class="feature-desc">服务端时间校准的精确倒计时，三种状态（等待→进行中→已结束），数据库事务保证库存安全。</div>
+      <div class="feature-tags">
+        <span class="feature-tag">时间校准</span>
+        <span class="feature-tag">事务锁</span>
+        <span class="feature-tag">实时倒计时</span>
+      </div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🎯</div>
+      <div class="feature-title">个性化推荐</div>
+      <div class="feature-desc">基于收藏和购买历史的行为推荐。新用户冷启动时展示热门商品兜底，引导用户建立偏好。</div>
+      <div class="feature-tags">
+        <span class="feature-tag">行为推荐</span>
+        <span class="feature-tag">冷启动兜底</span>
+        <span class="feature-tag">偏好联动</span>
+      </div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title">商品详情 & 潜力分析</div>
+      <div class="feature-desc">沉浸式渐变头图、商户信息卡片、六维度评分可视化、7天真实价格走势图、用户评价系统。</div>
+      <div class="feature-tags">
+        <span class="feature-tag">六维评分</span>
+        <span class="feature-tag">价格走势</span>
+        <span class="feature-tag">三Tab详情</span>
+      </div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📡</div>
+      <div class="feature-title">实时推送通道</div>
+      <div class="feature-desc">SSE(Server-Sent Events)端点实现服务端主动推送。库存变动、评分刷新实时广播到所有客户端。</div>
+      <div class="feature-tags">
+        <span class="feature-tag">SSE</span>
+        <span class="feature-tag">库存广播</span>
+        <span class="feature-tag">评分刷新</span>
+      </div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">👤</div>
+      <div class="feature-title">用户体系</div>
+      <div class="feature-desc">JWT认证、收藏/预约/订单完整流程、省钱统计看板、爆款命中率、消息中心、品类偏好设置。</div>
+      <div class="feature-tags">
+        <span class="feature-tag">JWT</span>
+        <span class="feature-tag">统计看板</span>
+        <span class="feature-tag">消息中心</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section class="section" id="architecture">
+  <div class="reveal">
+    <div class="section-label">// ARCHITECTURE</div>
+    <h2 class="section-title">系统架构</h2>
+    <p class="section-desc">前后端分离 + 数据采集层 + 智能分析层 + 实时推送层。</p>
+  </div>
+  <div class="arch-visual reveal">
+    <div class="arch-row">
+      <div class="arch-box">
+        <div class="arch-box-icon">📱</div>
+        <div class="arch-box-title">React 前端</div>
+        <div class="arch-box-sub">Vite 5 · Axios · CSS</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">
+        <div class="arch-box-icon">⚙️</div>
+        <div class="arch-box-title">Express API</div>
+        <div class="arch-box-sub">RESTful · JWT · SSE</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">
+        <div class="arch-box-icon">🗄️</div>
+        <div class="arch-box-title">SQLite 数据库</div>
+        <div class="arch-box-sub">8张表 · 事务 · 索引</div>
+      </div>
+    </div>
+    <div class="arch-row">
+      <div class="arch-box highlight">
+        <div class="arch-box-icon">🧠</div>
+        <div class="arch-box-title">评分引擎</div>
+        <div class="arch-box-sub">6维度 · 每5分钟 · 早鸟指数</div>
+      </div>
+      <div class="arch-box highlight">
+        <div class="arch-box-icon">📡</div>
+        <div class="arch-box-title">SSE 推送</div>
+        <div class="arch-box-sub">库存广播 · 评分刷新</div>
+      </div>
+      <div class="arch-box">
+        <div class="arch-box-icon">⏰</div>
+        <div class="arch-box-title">定时任务</div>
+        <div class="arch-box-sub">数据采集 · 分数刷新</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECH STACK ============ -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-label">// TECH STACK</div>
+    <h2 class="section-title">技术选型</h2>
+  </div>
+  <div class="tech-grid reveal">
+    <div class="tech-item"><div class="tech-icon">⚛️</div><div><div class="tech-name">React 18</div><div class="tech-role">组件化 · Hooks</div></div></div>
+    <div class="tech-item"><div class="tech-icon">⚡</div><div><div class="tech-name">Vite 5</div><div class="tech-role">热更新 · 构建</div></div></div>
+    <div class="tech-item"><div class="tech-icon">🟢</div><div><div class="tech-name">Node.js</div><div class="tech-role">异步I/O · 高并发</div></div></div>
+    <div class="tech-item"><div class="tech-icon">🚂</div><div><div class="tech-name">Express</div><div class="tech-role">路由 · 中间件</div></div></div>
+    <div class="tech-item"><div class="tech-icon">🗄️</div><div><div class="tech-name">SQLite</div><div class="tech-role">零依赖 · 事务</div></div></div>
+    <div class="tech-item"><div class="tech-icon">🔑</div><div><div class="tech-name">JWT</div><div class="tech-role">无状态认证</div></div></div>
+    <div class="tech-item"><div class="tech-icon">📡</div><div><div class="tech-name">SSE</div><div class="tech-role">服务端推送</div></div></div>
+    <div class="tech-item"><div class="tech-icon">📦</div><div><div class="tech-name">Axios</div><div class="tech-role">HTTP · 拦截器</div></div></div>
+  </div>
+</section>
+
+<!-- ============ DIFFICULTIES ============ -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-label">// CHALLENGES</div>
+    <h2 class="section-title">实现难点标注</h2>
+    <p class="section-desc">根据题目要求，标注方案中存在实现难点的部分及应对策略。</p>
+  </div>
+  <div class="diff-list">
+    <div class="diff-item reveal">
+      <div class="diff-stars">⭐⭐⭐⭐⭐</div>
+      <div>
+        <div class="diff-title">数据采集合规性</div>
+        <div class="diff-text">爬取美团/携程等平台可能违反ToS和反爬策略。应对：优先官方API接入，补充UGC线索机制，与平台商务合作获取授权。</div>
+      </div>
+    </div>
+    <div class="diff-item reveal">
+      <div class="diff-stars">⭐⭐⭐⭐</div>
+      <div>
+        <div class="diff-title">秒杀高并发库存安全</div>
+        <div class="diff-text">大量用户同时抢购时数据库事务可能成为瓶颈。应对：引入Redis分布式锁 + 库存预扣 + 消息队列异步下单。</div>
+      </div>
+    </div>
+    <div class="diff-item reveal">
+      <div class="diff-stars">⭐⭐⭐⭐</div>
+      <div>
+        <div class="diff-title">评分算法准确性</div>
+        <div class="diff-text">权重需要大量实际数据验证调优，初期缺乏训练数据。应对：初期用专家规则，累积数据后用ML模型迭代优化权重。</div>
+      </div>
+    </div>
+    <div class="diff-item reveal">
+      <div class="diff-stars">⭐⭐⭐</div>
+      <div>
+        <div class="diff-title">跨平台数据统一</div>
+        <div class="diff-text">同一商户在不同平台可能有不同价格和活动，需要去重合并。应对：基于商户名+地址的模糊匹配算法。</div>
+      </div>
+    </div>
+    <div class="diff-item reveal">
+      <div class="diff-stars">⭐⭐⭐</div>
+      <div>
+        <div class="diff-title">推送及时性与打扰度平衡</div>
+        <div class="diff-text">推送太多用户屏蔽，太少错过爆款。应对：引入用户反馈机制，动态调整推送阈值和频率限制。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="cta-glow"></div>
+  <div class="reveal">
+    <h2 class="cta-title">启动<span style="background:linear-gradient(135deg,var(--fire-3),var(--fire-1),var(--fire-2));-webkit-background-clip:text;background-clip:text;color:transparent;">先知</span></h2>
+    <p class="cta-sub">Node.js >= 18，三条命令即可运行</p>
+    <div class="cta-cmd">
+      <span class="cmd-comment"># 后端</span><br>
+      <span class="cmd-text">cd backend && npm install && node seed.js && node server.js</span><br>
+      <span class="cmd-comment"># 前端（新终端）</span><br>
+      <span class="cmd-text">cd frontend && npm install && npm run dev</span><br>
+      <span class="cmd-comment"># 演示账号: demo / 123456</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <p>先知·爆款捕手 — 行风笔试作品</p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
